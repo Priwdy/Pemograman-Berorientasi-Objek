@@ -1,0 +1,196 @@
+Main File :
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int pilihan = 0;
+
+        do {
+            System.out.println("===== MENU OOP =====");
+            System.out.println("1. Mahasiswa");
+            System.out.println("2. Persegi Panjang");
+            System.out.println("3. Buku");
+            System.out.println("4. Keluar");
+            System.out.print("Pilih menu: ");
+
+            try {
+                pilihan = Integer.parseInt(sc.nextLine());
+
+                switch (pilihan) {
+                    case 1:
+                        String nama = "";
+                        String nim = "";
+                        String alamat = "";
+                        int umur = 0;
+
+                        try {
+                            System.out.print("Masukkan nama   : ");
+                            nama = sc.nextLine();
+                            if (!nama.matches("[a-zA-Z ]+")) {
+                                throw new IllegalArgumentException("Input salah mohon ulangi lagi!");
+                            }
+
+                            System.out.print("Masukkan NIM    : ");
+                            nim = sc.nextLine();
+                            if (!nim.matches("\\d+")) {
+                                throw new IllegalArgumentException("NIM harus berupa angka!");
+                            }
+
+                            System.out.print("Masukkan Umur   : ");
+                            umur = Integer.parseInt(sc.nextLine());
+
+                            System.out.print("Masukkan Alamat : ");
+                            alamat = sc.nextLine();
+
+                            Mahasiswa mhs = new Mahasiswa(nama, nim, alamat, umur);
+                            mhs.tampilkanData();
+                        } catch (NumberFormatException e) {
+                            System.out.println("Umur harus berupa angka!");
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("Kesalahan input: " + e.getMessage());
+                        }
+                        break;
+
+                    case 2:
+                        try {
+                            System.out.print("Masukkan panjang: ");
+                            double panjang = Double.parseDouble(sc.nextLine());
+
+                            System.out.print("Masukkan lebar  : ");
+                            double lebar = Double.parseDouble(sc.nextLine());
+
+                            PersegiPanjang pp = new PersegiPanjang(panjang, lebar);
+                            System.out.println("\nHasil Perhitungan Persegi Panjang");
+                            System.out.println("Luas     = " + pp.hitungLuas());
+                            System.out.println("Keliling = " + pp.hitungKeliling());
+                        } catch (NumberFormatException e) {
+                            System.out.println("Panjang dan lebar harus berupa angka!");
+                        }
+                        break;
+
+                    case 3:
+                        String judul = "";
+                        String penulis = "";
+                        int tahun = 0;
+
+                        try {
+                            System.out.print("Masukkan judul buku   : ");
+                            judul = sc.nextLine();
+
+                            System.out.print("Masukkan penulis buku : ");
+                            penulis = sc.nextLine();
+                            if (!penulis.matches("[a-zA-Z ]+")) {
+                                throw new IllegalArgumentException("Input salah mohon ulangi lagi!");
+                            }
+
+                            System.out.print("Masukkan tahun terbit : ");
+                            tahun = Integer.parseInt(sc.nextLine());
+
+                            Buku buku = new Buku(judul, penulis, tahun);
+                            buku.tampilkanInfo();
+                        } catch (NumberFormatException e) {
+                            System.out.println("Tahun terbit harus berupa angka!");
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("Kesalahan input: " + e.getMessage());
+                        }
+                        break;
+
+                    case 4:
+                        System.out.println("\nAnda telah memilih keluar dari program.");
+                        System.out.println("Terima kasih telah menggunakan program ini.");
+                        break;
+
+                    default:
+                        System.out.println("Pilihan tidak valid! Silakan pilih 1-4.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Menu harus berupa angka (1-4)!");
+            } catch (Exception e) {
+                System.out.println("Terjadi kesalahan input: " + e.getMessage());
+            }
+
+            System.out.println();
+        } while (pilihan != 4);
+
+        sc.close();
+    }
+}
+
+
+
+Case 1 : 
+
+public class Mahasiswa {
+    String nama;
+    String nim;
+    String alamat;
+    int umur;
+
+    public Mahasiswa(String nama, String nim, String alamat, int umur) {
+        this.nama = nama;
+        this.nim = nim;
+        this.alamat = alamat;
+        this.umur = umur;
+    }
+
+    public void tampilkanData() {
+        System.out.println("\nData Mahasiswa");
+        System.out.println("Nama   : " + nama);
+        System.out.println("NIM    : " + nim);
+        System.out.println("Umur   : " + umur);
+        System.out.println("Alamat : " + alamat);
+    }
+}
+
+Case 2 :
+
+public class PersegiPanjang {
+    double panjang;
+    double lebar;
+
+    public PersegiPanjang(double panjang, double lebar) {
+        this.panjang = panjang;
+        this.lebar = lebar;
+    }
+
+    public double hitungLuas() {
+        return panjang * lebar;
+    }
+
+    public double hitungKeliling() {
+        return 2 * (panjang + lebar);
+    }
+}
+
+Case 3 :
+
+public class Buku {
+    String judul;
+    String penulis;
+    int tahun;
+
+    public Buku(String judul, String penulis, int tahun) {
+        this.judul = judul;
+        this.penulis = penulis;
+        this.tahun = tahun;
+    }
+
+    public void tampilkanInfo() {
+        System.out.println("\nData Buku");
+        System.out.println("Judul   : " + judul);
+        System.out.println("Penulis : " + penulis);
+        System.out.println("Tahun   : " + tahun);
+    }
+}
+
+Case 4 : 
+
+public class Exit {
+    public static void Exit() {
+        System.out.println("\nAnda telah memilih keluar dari program.");
+        System.out.println("Terima kasih telah menggunakan program ini.");
+    }
+}
+
